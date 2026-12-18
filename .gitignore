@@ -1,0 +1,10 @@
+build/
+node_modules/
+*.log
+.env*
+*.zip
+Thumbs.db
+.DS_Store
+*.pem
+*.key
+.vscode/

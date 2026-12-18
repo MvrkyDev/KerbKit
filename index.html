@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KerbKit</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body><main><header><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V10a8 8 0 0 1 16 0v11 M9 21V10a3 3 0 0 1 6 0v11"/></svg>KerbKit<span class="beta">Beta</span><span class="local">Runs locally</span></header>
+<small>Track geometry</small><h1>Build a section of track</h1><p>Turn a centre line into red and white kerbs and metal rails for a 3D scene.</p>
+<section><form id="form"><div class="row"><label>Centre line<textarea id="points" rows="5" spellcheck="false">0, 0
+36, 0
+58, 15
+88, 15</textarea></label><label>Road width<input id="width" type="number" min="2" max="100" step=".1" value="10">Stripe length<input id="stripe" type="number" min="1" max="30" step=".1" value="3"></label></div><canvas id="sketch" width="840" height="260" aria-label="Centre line preview"></canvas><p class="hint">Enter one X, Z pair per line. Values use the same unit as your scene. The mesh is flat.</p><div class="actions"><button id="run">Build GLB →</button><span id="status" role="status"></span></div></form></section>
+<section id="result"></section><footer>Top view · X runs right, Z runs down. Gentle bends work best.</footer>
+<div class="actions"><a href="license" target="_blank" rel="noreferrer">MIT licence</a><a href="licences" target="_blank" rel="noreferrer">Runtime licences</a><button type="button" id="quit">Quit KerbKit</button></div></main></body></html>
