@@ -14,7 +14,13 @@ Sketch a track section with X and Z coordinates, adjust the width and stripe len
 2. Keep the terminal window open while you work. If the browser doesn’t open, copy the address from the terminal.
 3. Click **Quit KerbKit** when you’re done. Closing the tab alone leaves the app running.
 
-This beta is unsigned. You can compare the download with [SHA256SUMS.txt](https://github.com/MvrkyDev/KerbKit/releases/download/v0.1.0-beta.1/SHA256SUMS.txt) by running `Get-FileHash .\KerbKit.exe` in PowerShell from your download folder.
+## Signature and checksums
+
+The Windows EXE is signed with the **self-signed mvrkydev certificate** also used for Lumen. It has no public certificate authority backing, so Windows may still warn about the publisher. You can check the file without installing the certificate or changing your trust settings.
+
+Certificate fingerprint (SHA-256) · `353DEEF1CB72949AD67140547FFEECDF05E0FFB63DAF9AFEF495AA5CC7D85C1D`
+
+The signed EXE replaces the original unsigned download for this beta. The app code is unchanged. Signing changes the file hash. You can compare the download with [SHA256SUMS.txt](https://github.com/MvrkyDev/KerbKit/releases/download/v0.1.0-beta.1/SHA256SUMS.txt) by running `Get-FileHash .\KerbKit.exe` in PowerShell from your download folder.
 
 The interface runs on this computer. There’s no sign-in or telemetry.
 
@@ -29,22 +35,6 @@ The interface runs on this computer. There’s no sign-in or telemetry.
 The builder clips overlapping kerb rectangles, triangulates the exposed surfaces, builds outer walls and groups geometry into spatial tiles. The GLB contains indexed triangles, normals, UVs, metal rails and an embedded two-colour texture.
 
 Use 2–150 points within ±10,000 units. A section can run up to 2,000 units. Kerbs follow a flat plane. The sketch is approximate. Sharp corners may leave gaps between straight rail pieces and overlaps can change the stripe pattern. Check scale and seams in your editor before importing a full course.
-
-## Building the Windows app
-
-Developers need Windows x64, Python 3.11 or newer and the official Node.js 26.15.1 Windows x64 ZIP. Verify the ZIP against the official checksums and extract it. Pass the full path to that copy of node.exe to the build script.
-
-```powershell
-python build.py "C:\Tools\node-v26.15.1-win-x64\node.exe"
-```
-
-The executable in **build** includes the UI, worker, runtime and licences. No extra files are needed at runtime. To test it, set TEST_EXE to its full path before running the browser test. The test launches the app in an empty folder with only the Windows system directory on PATH.
-
-## Examples
-
-Both examples use the built-in editor.
-
-Change the centre line, road width and stripe length to sketch a different section.
 
 ![Change the centre line, road width and stripe length to sketch a different section.](docs/example.png)
 
