@@ -20,7 +20,7 @@ The Windows EXE is signed with the **self-signed mvrkydev certificate** also use
 
 Certificate fingerprint (SHA-256) · `353DEEF1CB72949AD67140547FFEECDF05E0FFB63DAF9AFEF495AA5CC7D85C1D`
 
-The signed EXE replaces the original unsigned download for this beta. The app code is unchanged. Signing changes the file hash. You can compare the download with [SHA256SUMS.txt](https://github.com/MvrkyDev/KerbKit/releases/download/v0.1.0-beta.1/SHA256SUMS.txt) by running `Get-FileHash .\KerbKit.exe` in PowerShell from your download folder.
+Compare the download with [SHA256SUMS.txt](https://github.com/MvrkyDev/KerbKit/releases/download/v0.1.0-beta.1/SHA256SUMS.txt) by running `Get-FileHash .\KerbKit.exe` in PowerShell from your download folder.
 
 The interface runs on this computer. There’s no sign-in or telemetry.
 
